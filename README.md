@@ -2,7 +2,7 @@
 
 WhatsApp session server for the **TEDDY-XMD** fleet — pairing-code + QR login, short session IDs only (`TEDDY-XMD~` + 6 chars), MongoDB or PostgreSQL storage.
 
-> Forked from [mrfr8nk/sessions-server](https://github.com/mrfr8nk/sessions-server) (MIT). Rebranded for TEDDY-XMD — pairing logic unchanged, internals cleaned.
+> Forked from [mrfr8nk/sessions-server](https://github.com/adev58285-star/Adev-x-ultra-) (MIT). Rebranded for ARYAN-X — pairing logic unchanged, internals cleaned.
 
 ## Endpoints
 
