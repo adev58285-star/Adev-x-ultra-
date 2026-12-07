@@ -1,77 +1,130 @@
-# velvet-sparrow-sessions
+∆RY∆N X SESSIONS
 
-WhatsApp session server for the **TEDDY-XMD** fleet — pairing-code + QR login, short session IDs only (`TEDDY-XMD~` + 6 chars), MongoDB or PostgreSQL storage.
+WhatsApp Session Server for the ARYAN X Bot Fleet — Pairing Code + QR Login, Short Session IDs, MongoDB or PostgreSQL Storage.
 
-> Forked from [mrfr8nk/sessions-server](https://github.com/adev58285-star/Adev-x-ultra-) (MIT). Rebranded for ARYAN-X — pairing logic unchanged, internals cleaned.
+«Developed and rebranded for ARYAN X. Supports secure WhatsApp pairing and session delivery.»
 
-## Endpoints
+✨ Features
 
-| Route | What it does |
-|---|---|
-| `GET /` | Landing page |
-| `GET /pair` | Pair-code login page |
-| `GET /qr` | QR login page |
-| `GET /code?number=2547xxxxxxx` | Request a pairing code → `{ code }` |
-| `GET /qr/session` | Server-rendered QR page |
-| `GET /session/:id` | Fetch the stored session blob for a short ID |
-| `GET /health` | Health + active storage backend |
+- WhatsApp Pairing Code Login
+- QR Code Login
+- Short Session ID Generation
+- MongoDB & PostgreSQL Support
+- Heroku Deployment Support
+- Automatic Session Storage
+- Session Retrieval API
+- Health Check Endpoint
+- ARYAN X Branding
 
-## Env vars
+🌐 Endpoints
 
-| Var | Default | Notes |
-|---|---|---|
-| `DATABASE_URL` | **required** | `postgresql://…` (Neon/Supabase/…) or `mongodb(srv)://…` (Atlas). Without it pairing is refused — there is no long-session fallback. |
-| `SESSION_PREFIX` | `TEDDY-XMD~` | Session ID prefix |
-| `SESSION_ID_LENGTH` | `6` | Random part length of short IDs (4–20). Default gives 13-char handles (`TEDDY-XMD~abcdef`) |
-| `GC_JID` | `FiJ0HpoqKOS0llgeS1uydN` | WhatsApp group invite code auto-joined on pair. Empty = disabled. |
-| `BOT_REPO` | this repo | Shown in the session-delivery buttons |
-| `WA_CHANNEL` | TEDDY-XMD channel | Shown in the session-delivery buttons |
-| `MSG_FOOTER` | `> *JUNE X SESSIONS*` | Footer on delivered messages |
-| `DEBUG` | `false` | `true` = full per-event pairing logs. Default logs ~4 lines per pairing (code issued, complete, sent, errors). |
-| `INTAKE_URL` | *(empty)* | Optional: main June server intake endpoint (`https://…/v1/intake/session`). When set (with `INTAKE_KEY`), fresh sessions are pushed to the fleet vault and the returned handle works on **any** TEDDY-XMD pairing site. |
-| `INTAKE_KEY` | *(empty)* | The main server's `JUNE_INTAKE_KEY` (sent as Bearer). |
-| `PORT` | `50900` | Listen port |
+Route| Description
+"GET /"| Home Page
+"GET /pair"| Pairing Code Login
+"GET /qr"| QR Code Login
+"GET /code?number=2547xxxxxxx"| Generate Pairing Code
+"GET /qr/session"| QR Session Page
+"GET /session/:id"| Fetch Stored Session
+"GET /health"| Server Health Check
 
-## Deploy
+🔑 Environment Variables
 
-### Render
-1. New → Web Service → connect this repo
-2. Build `npm install` · Start `npm start` · Health check `/health`
-3. Env vars: set `DATABASE_URL` (the rest have TEDDY-XMD defaults)
-4. Or import `render.yaml` (Blueprint) — everything pre-filled
+Variable| Default
+"DATABASE_URL"| Required
+"SESSION_PREFIX"| "ARYAN-X~"
+"SESSION_ID_LENGTH"| "6"
+"GC_JID"| Optional
+"BOT_REPO"| Your Repository
+"WA_CHANNEL"| ARYAN X Channel
+"MSG_FOOTER"| "> *∆RY∆N X SESSIONS*"
+"DEBUG"| "false"
+"INTAKE_URL"| Optional
+"INTAKE_KEY"| Optional
+"PORT"| "50900"
 
-### Koyeb
-1. Create Service → GitHub → this repo
-2. Builder: Buildpack · Run: `npm start` · Port: `50900` (or leave auto)
-3. Env vars: same as above (`DATABASE_URL` is the only required one)
+🚀 DEPLOYMENT
 
-### Heroku
-Deploy button in `app.json`, or:
-```
-heroku create
-heroku config:set DATABASE_URL=postgres://… SESSION_PREFIX=TEDDY-XMD~
-git push heroku main
-```
+1. HEROKU DEPLOYMENT
 
-**Free-tier tip:** Render/Koyeb free instances sleep after ~15 min idle. Add an uptime monitor pinging `/health` every 10 minutes so pairing never hits a cold start.
+Deploy your ARYAN X SESSION ID SERVER to Heroku.
 
-## Multi-site intake (how the fleet stays connected)
+Step 1: Fork this repository to your GitHub account.
 
-When `INTAKE_URL` + `INTAKE_KEY` are configured, pairing on **this** site
-registers the session in the **main** June session server's vault and delivers
-the canonical `TEDDY-XMD~xxxxxx` handle — the same handle a pairing done on the
-main site would produce. Bots fetch it by handle exactly as usual, so it does
-not matter which pairing site a user visited. If intake is unset or unreachable,
-the site falls back to its own database IDs.
+Step 2: Open Heroku and create a new app.
 
-## Local run
+Step 3: Connect your GitHub repository.
 
-```
-cp .env.example .env   # add your DATABASE_URL
+Step 4: Add the following Config Vars:
+
+SESSION_PREFIX=ARYAN-X~
+SESSION_ID_LENGTH=6
+DATABASE_URL=YOUR_DATABASE_CONNECTION_URL
+DEBUG=false
+
+Step 5: Configure deployment:
+
+- Build Command: "npm install"
+- Start Command: "npm start"
+- Branch: "main"
+
+Step 6: Click Deploy Branch.
+
+Your ARYAN X Session Server will be deployed on Heroku.
+
+2. RENDER DEPLOYMENT
+
+1. Open Render.
+2. Select New Web Service.
+3. Connect your GitHub repository.
+4. Build Command: "npm install"
+5. Start Command: "npm start"
+6. Add your Environment Variables.
+7. Deploy your service.
+
+3. KOYEB DEPLOYMENT
+
+1. Open Koyeb.
+2. Create a new Web Service.
+3. Connect GitHub.
+4. Select Buildpack.
+5. Set Run Command to "npm start".
+6. Configure Environment Variables.
+7. Deploy.
+
+🆔 SESSION ID FORMAT
+
+All generated session IDs use the ARYAN X prefix.
+
+Example:
+
+ARYAN-X~a8k92p
+
+Session IDs are generated using the configured prefix and random characters.
+
+🗄️ DATABASE SUPPORT
+
+Supported databases:
+
+- MongoDB Atlas
+- PostgreSQL
+- Neon Database
+- Supabase PostgreSQL
+
+A valid "DATABASE_URL" is required.
+
+💻 LOCAL INSTALLATION
+
+git clone YOUR_REPOSITORY_URL
+cd YOUR_REPOSITORY_NAME
 npm install
-npm start              # or: node index.js
-```
+npm start
 
-## License
+❤️ DEVELOPER
 
-MIT — see LICENSE (original copyright retained per MIT).
+∆RY∆N X
+
+WhatsApp Bot Developer
+
+Official Project: ARYAN X SESSIONS
+
+© 2026 ARYAN X — All Rights Reserved.
