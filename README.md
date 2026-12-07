@@ -1,105 +1,148 @@
-∆RY∆N X SESSIONS
+🚀 ∆RY∆N X SESSIONS
 
-WhatsApp Session Server for the ARYAN X Bot Fleet — Pairing Code + QR Login, Short Session IDs, MongoDB or PostgreSQL Storage.
+ARYAN X WhatsApp Session Generator
 
-«Developed and rebranded for ARYAN X. Supports secure WhatsApp pairing and session delivery.»
+A powerful WhatsApp Session Server supporting Pairing Code Login, QR Code Login, Short Session IDs, MongoDB and PostgreSQL storage.
 
-✨ Features
+Built and rebranded for the ARYAN X Bot Fleet.
 
-- WhatsApp Pairing Code Login
+---
+
+🚀 ONE-CLICK HEROKU DEPLOYMENT
+
+Deploy ARYAN X Pair Site Directly to Heroku
+
+""Deploy" (https://www.herokucdn.com/deploy/button.svg)" (https://heroku.com/deploy?template=YOUR_GITHUB_REPOSITORY_URL)
+
+Click the button above to deploy your own ARYAN X Pairing Server on Heroku.
+
+---
+
+✨ FEATURES
+
+- Pairing Code Login
 - QR Code Login
-- Short Session ID Generation
-- MongoDB & PostgreSQL Support
-- Heroku Deployment Support
-- Automatic Session Storage
+- Automatic Session Generation
+- Short Session ID System
+- MongoDB Support
+- PostgreSQL Support
+- Heroku Deployment
+- Render Deployment
+- Koyeb Deployment
+- Session Storage
 - Session Retrieval API
 - Health Check Endpoint
 - ARYAN X Branding
 
-🌐 Endpoints
+---
 
-Route| Description
-"GET /"| Home Page
-"GET /pair"| Pairing Code Login
-"GET /qr"| QR Code Login
-"GET /code?number=2547xxxxxxx"| Generate Pairing Code
-"GET /qr/session"| QR Session Page
-"GET /session/:id"| Fetch Stored Session
-"GET /health"| Server Health Check
+🆔 SESSION ID SYSTEM
 
-🔑 Environment Variables
+All sessions use the ARYAN X prefix.
 
-Variable| Default
-"DATABASE_URL"| Required
-"SESSION_PREFIX"| "ARYAN-X~"
-"SESSION_ID_LENGTH"| "6"
-"GC_JID"| Optional
-"BOT_REPO"| Your Repository
-"WA_CHANNEL"| ARYAN X Channel
-"MSG_FOOTER"| "> *∆RY∆N X SESSIONS*"
-"DEBUG"| "false"
-"INTAKE_URL"| Optional
-"INTAKE_KEY"| Optional
-"PORT"| "50900"
+Example:
 
-🚀 DEPLOYMENT
+"ARYAN-X~a8k92p"
 
-1. HEROKU DEPLOYMENT
-
-Deploy your ARYAN X SESSION ID SERVER to Heroku.
-
-Step 1: Fork this repository to your GitHub account.
-
-Step 2: Open Heroku and create a new app.
-
-Step 3: Connect your GitHub repository.
-
-Step 4: Add the following Config Vars:
+Default configuration:
 
 SESSION_PREFIX=ARYAN-X~
 SESSION_ID_LENGTH=6
-DATABASE_URL=YOUR_DATABASE_CONNECTION_URL
+
+---
+
+🌐 AVAILABLE ENDPOINTS
+
+Endpoint| Description
+"/"| Home Page
+"/pair"| Pairing Code Page
+"/qr"| QR Login Page
+"/code?number=2547xxxxxxx"| Generate Pairing Code
+"/qr/session"| QR Session Page
+"/session/:id"| Retrieve Session
+"/health"| Server Health
+
+---
+
+🔑 ENVIRONMENT VARIABLES
+
+Configure the following variables:
+
+DATABASE_URL=YOUR_DATABASE_URL
+SESSION_PREFIX=ARYAN-X~
+SESSION_ID_LENGTH=6
+GC_JID=
+BOT_REPO=YOUR_GITHUB_REPOSITORY_URL
+WA_CHANNEL=
+MSG_FOOTER=> *∆RY∆N X SESSIONS*
 DEBUG=false
+INTAKE_URL=
+INTAKE_KEY=
+PORT=50900
 
-Step 5: Configure deployment:
+"DATABASE_URL" is required. Use a valid MongoDB or PostgreSQL connection URL.
 
-- Build Command: "npm install"
-- Start Command: "npm start"
-- Branch: "main"
+---
 
-Step 6: Click Deploy Branch.
+🚀 HEROKU DEPLOYMENT
 
-Your ARYAN X Session Server will be deployed on Heroku.
+1. Fork this repository.
+2. Click the HEROKU DEPLOY BUTTON above.
+3. Log in to your Heroku account.
+4. Choose your app name.
+5. Configure your environment variables.
+6. Add your database connection URL.
+7. Click Deploy App.
+8. Wait for deployment to complete.
+9. Open your application.
 
-2. RENDER DEPLOYMENT
+Your ARYAN X Pair Site will be ready.
+
+---
+
+🌍 RENDER DEPLOYMENT
 
 1. Open Render.
 2. Select New Web Service.
 3. Connect your GitHub repository.
-4. Build Command: "npm install"
-5. Start Command: "npm start"
-6. Add your Environment Variables.
-7. Deploy your service.
+4. Select your repository.
+5. Build Command:
 
-3. KOYEB DEPLOYMENT
+npm install
+
+6. Start Command:
+
+npm start
+
+7. Add your environment variables.
+8. Click Deploy Web Service.
+
+---
+
+☁️ KOYEB DEPLOYMENT
 
 1. Open Koyeb.
 2. Create a new Web Service.
 3. Connect GitHub.
-4. Select Buildpack.
-5. Set Run Command to "npm start".
-6. Configure Environment Variables.
-7. Deploy.
+4. Select your repository.
+5. Choose Buildpack.
+6. Set the Run Command:
 
-🆔 SESSION ID FORMAT
+npm start
 
-All generated session IDs use the ARYAN X prefix.
+7. Configure your environment variables.
+8. Deploy your application.
 
-Example:
+---
 
-ARYAN-X~a8k92p
+💻 LOCAL INSTALLATION
 
-Session IDs are generated using the configured prefix and random characters.
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd YOUR_REPOSITORY_NAME
+npm install
+npm start
+
+---
 
 🗄️ DATABASE SUPPORT
 
@@ -110,21 +153,24 @@ Supported databases:
 - Neon Database
 - Supabase PostgreSQL
 
-A valid "DATABASE_URL" is required.
+A valid database connection is required for session storage.
 
-💻 LOCAL INSTALLATION
+---
 
-git clone YOUR_REPOSITORY_URL
-cd YOUR_REPOSITORY_NAME
-npm install
-npm start
+📡 HEALTH CHECK
 
-❤️ DEVELOPER
+Check your server status using:
+
+https://YOUR-APP-URL/health
+
+---
+
+👨‍💻 DEVELOPER
 
 ∆RY∆N X
 
 WhatsApp Bot Developer
 
-Official Project: ARYAN X SESSIONS
+Project: ARYAN X SESSIONS
 
-© 2026 ARYAN X — All Rights Reserved.
+© 2026 ARYAN X. All Rights Reserved.
